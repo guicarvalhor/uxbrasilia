@@ -40,17 +40,6 @@ export const teamData: TeamMember[] = [
     badgeLabel: 'Head',
     img: '/assets/perfis/lany.jpg',
   },
-  {
-    id: 'vi',
-    name: 'Victor Braz',
-    role: 'Head de Comunicação e Redes Sociais',
-    group: 'coordenacao',
-    groupLabel: 'Coordenação Geral & Heads',
-    category: 'redes',
-    badgeType: 'head',
-    badgeLabel: 'Head',
-    img: '/assets/perfis/vi.jpg',
-  },
 
   // LEADS DAS FRENTES
   {

@@ -263,40 +263,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </figure>
               ))}
           </div>
-
-          {/* Leads das Frentes */}
-          <div className="team__group-header" style={{ marginTop: '48px' }}>
-            <h3 className="team__group-title">Leads de Frentes e Programas</h3>
-            <div className="team__group-line"></div>
-          </div>
-          <div className="team__grid">
-            {teamData
-              .filter((m) => m.group === 'leads')
-              .map((member) => (
-                <figure className="team-card" key={member.id}>
-                  <img
-                    src={member.img}
-                    alt={member.name}
-                    loading="lazy"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      if (member.fallbackImg && target.src !== member.fallbackImg) {
-                        target.src = member.fallbackImg;
-                      } else {
-                        target.src = '/assets/perfis/gui.jpg';
-                      }
-                    }}
-                  />
-                  <figcaption>
-                    <span className={`team-badge team-badge--${member.badgeType}`}>
-                      {member.badgeLabel}
-                    </span>
-                    <h3>{member.name}</h3>
-                    <p>{member.role}</p>
-                  </figcaption>
-                </figure>
-              ))}
-          </div>
         </div>
       </section>
 
