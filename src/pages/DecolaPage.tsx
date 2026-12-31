@@ -1,28 +1,55 @@
 import React from 'react';
+import { COMMUNITY_LINKS } from '../data/community';
 
 interface DecolaPageProps {
   onNavigate: (path: string) => void;
 }
 
-export const DecolaPage: React.FC<DecolaPageProps> = () => {
-  const mentores = [
-    { name: 'Guilherme Rodrigues', role: 'Coordenação UXBrasília', img: '/decola/assets/gui.png' },
-    { name: 'Karynne Marinho', role: 'Logística e Parcerias', img: '/decola/assets/kary.png' },
-    { name: 'Lucas Paixão', role: 'Product Design', img: '/decola/assets/lucas.png' },
-    { name: 'Raianna Soares', role: 'UX/UI Designer', img: '/decola/assets/rai.png' },
-    { name: 'Vanessa Lima', role: 'UX Research', img: '/decola/assets/van.png' },
-    { name: 'Renato Silva', role: 'Design Ops', img: '/decola/assets/renato.png' },
-    { name: 'Marcela Duarte', role: 'UX Writer', img: '/decola/assets/marcela.png' },
-    { name: 'Thiago Martins', role: 'Product Strategy', img: '/decola/assets/thiago.png' },
-    { name: 'Laila Costa', role: 'Design System', img: '/decola/assets/lai.png' },
-    { name: 'Carlos Eduardo', role: 'Service Design', img: '/decola/assets/carlos.png' },
-  ];
+const DECOLA_STEPS = [
+  {
+    number: '01',
+    title: 'Inscrição',
+    description:
+      'Acompanhe a abertura de novas turmas pelo grupo da comunidade e faça sua inscrição gratuita.',
+  },
+  {
+    number: '02',
+    title: 'Encontro de abertura',
+    description:
+      'Participe da live inicial de alinhamento e receba acesso direto às agendas das pessoas mentoras.',
+  },
+  {
+    number: '03',
+    title: 'Sessões 1:1',
+    description:
+      'Agende de 3 a 4 encontros individuais (a cada 15 a 20 dias) focados em portfólio, transição ou carreira.',
+  },
+  {
+    number: '04',
+    title: 'Evolução contínua',
+    description:
+      'Receba feedbacks práticos e direcionamento estruturado para destravar seus próximos passos em UX/UI.',
+  },
+];
 
+const DECOLA_MENTORS = [
+  { name: 'Guilherme Rodrigues', role: 'Coordenação UX Brasília', img: '/decola/assets/gui.png' },
+  { name: 'Lucas Paixão', role: 'Product Design', img: '/decola/assets/lucas.png' },
+  { name: 'Raianna Soares', role: 'UX/UI Designer', img: '/decola/assets/rai.png' },
+  { name: 'Vanessa Lima', role: 'UX Research', img: '/decola/assets/van.png' },
+  { name: 'Renato Silva', role: 'Design Ops', img: '/decola/assets/renato.png' },
+  { name: 'Marcela Duarte', role: 'UX Writer', img: '/decola/assets/marcela.png' },
+  { name: 'Thiago Martins', role: 'Product Strategy', img: '/decola/assets/thiago.png' },
+  { name: 'Laila Costa', role: 'Design System', img: '/decola/assets/lai.png' },
+  { name: 'Carlos Eduardo', role: 'Service Design', img: '/decola/assets/carlos.png' },
+];
+
+export const DecolaPage: React.FC<DecolaPageProps> = () => {
   return (
-    <main>
+    <main className="decola-page">
       {/* HERO */}
-      <section className="hero yellow-700" id="hero-voluntariado">
-        <div className="hero__bg">
+      <section id="hero-decola" className="hero hero--subpage">
+        <div className="hero__bg" aria-hidden="true">
           <div className="rings rings--1"></div>
           <div className="rings rings--2"></div>
           <div className="rings rings--3"></div>
@@ -30,182 +57,99 @@ export const DecolaPage: React.FC<DecolaPageProps> = () => {
           <div className="rings rings--5"></div>
         </div>
 
-        <div className="container hero__content-pink">
-          <h1 className="hero__title">Decola UXBrasília</h1>
+        <div className="container hero__content">
+          <h1 className="hero__title">Decola UX Brasília</h1>
           <p className="hero__desc">
-            Programa de mentoria <strong>gratuito</strong> para impulsionar sua carreira em UX/UI por e para a comunidade UX Brasília.
+            Programa de mentoria <strong>100% gratuito</strong> com duração de 2 meses, conectando pessoas da comunidade a profissionais experientes de UX/UI no DF.
           </p>
+          <div className="hero__cta">
+            <a
+              href={COMMUNITY_LINKS.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--hero-primary"
+            >
+              Receber aviso da próxima turma
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* SOBRE */}
-      <section className="mentoria-section" style={{ padding: '80px 0' }}>
+      {/* COMO FUNCIONA */}
+      <section className="decola-section" aria-labelledby="decola-about-title">
         <div className="container">
-          <h2 className="section__title text-center" style={{ textAlign: 'center', marginBottom: '24px' }}>
-            Sobre o Programa
-          </h2>
-
-          <div
-            className="mentoria-about"
-            style={{
-              maxWidth: '800px',
-              margin: '0 auto 60px auto',
-              fontSize: '1.15rem',
-              lineHeight: 1.8,
-              textAlign: 'center',
-              color: 'var(--muted)',
-            }}
-          >
-            <p>
-              O Decola UXBrasília é um programa de mentoria <strong>100% gratuito</strong>, com duração de <strong>2 meses</strong>, que conecta participantes a mentores parceiros da comunidade.
-            </p>
-            <p>
-              Os participantes têm acesso à agenda dos mentores durante o período do programa. Sugerimos <strong>três a quatro encontros</strong> com intervalo de <strong>15 a 20 dias</strong>, com flexibilidade para mentor e participante ajustarem suas dinâmicas.
+          <div className="partners-section-head">
+            <h2 id="decola-about-title" className="section__title partners-section-head__title">
+              Como funciona a mentoria
+            </h2>
+            <p className="partners-section-head__lead">
+              Durante 2 meses, participantes têm acesso às agendas das pessoas mentoras para realizar encontros individuais com flexibilidade de tema e ritmo.
             </p>
           </div>
 
-          {/* Steps */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '24px',
-              marginBottom: '80px',
-            }}
-          >
-            <div style={{ background: '#f9fafb', padding: '28px', borderRadius: '20px', border: '1px solid #e5e7eb' }}>
-              <div
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  background: 'var(--yellow-700)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  marginBottom: '16px',
-                }}
-              >
-                1
-              </div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem' }}>Inscrição</h3>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.95rem' }}>
-                Cadastre-se para participar das novas edições do programa de mentoria.
-              </p>
-            </div>
+          <div className="decola-steps__grid">
+            {DECOLA_STEPS.map((step) => (
+              <article key={step.number} className="decola-step-card">
+                <span className="decola-step-card__num">{step.number}</span>
+                <h3 className="decola-step-card__title">{step.title}</h3>
+                <p className="decola-step-card__desc">{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div style={{ background: '#f9fafb', padding: '28px', borderRadius: '20px', border: '1px solid #e5e7eb' }}>
-              <div
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  background: 'var(--yellow-700)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  marginBottom: '16px',
-                }}
-              >
-                2
-              </div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem' }}>Participe da live</h3>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.95rem' }}>
-                Acompanhe o encontro inicial de alinhamento e garanta o acesso às agendas dos mentores.
-              </p>
-            </div>
-
-            <div style={{ background: '#f9fafb', padding: '28px', borderRadius: '20px', border: '1px solid #e5e7eb' }}>
-              <div
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  background: 'var(--yellow-700)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  marginBottom: '16px',
-                }}
-              >
-                3
-              </div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem' }}>Agende encontros</h3>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.95rem' }}>
-                3-4 sessões personalizadas com intervalo de 15 a 20 dias para foco em portfólio, transição ou desafios reais.
-              </p>
-            </div>
-
-            <div style={{ background: '#f9fafb', padding: '28px', borderRadius: '20px', border: '1px solid #e5e7eb' }}>
-              <div
-                style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  background: 'var(--yellow-700)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 700,
-                  marginBottom: '16px',
-                }}
-              >
-                4
-              </div>
-              <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem' }}>Evolução contínua</h3>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.95rem' }}>
-                Apoio e feedback estruturados ao longo da jornada para destravar seus próximos passos de carreira.
-              </p>
-            </div>
+      {/* MENTORES */}
+      <section className="decola-mentors" aria-labelledby="decola-mentors-title">
+        <div className="container">
+          <div className="partners-section-head">
+            <h2 id="decola-mentors-title" className="section__title partners-section-head__title">
+              Pessoas mentoras do programa
+            </h2>
+            <p className="partners-section-head__lead">
+              Profissionais voluntários da comunidade que compartilham repertório de produto, pesquisa, escrita, estratégia e design systems.
+            </p>
           </div>
 
-          {/* Mentores */}
-          <h2 className="section__title text-center" style={{ textAlign: 'center', marginBottom: '40px' }}>
-            Pessoas Mentoras do Programa
-          </h2>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '24px',
-            }}
-          >
-            {mentores.map((m, idx) => (
-              <figure
-                key={idx}
-                className="team-card"
-                style={{ textAlign: 'center', padding: '20px', borderRadius: '20px', background: '#fff' }}
-              >
+          <div className="decola-mentors__grid">
+            {DECOLA_MENTORS.map((mentor) => (
+              <figure key={mentor.name} className="decola-mentor-card">
                 <img
-                  src={m.img}
-                  alt={m.name}
-                  style={{
-                    width: '120px',
-                    height: '120px',
-                    borderRadius: '50%',
-                    objectFit: 'cover',
-                    margin: '0 auto 16px auto',
-                  }}
+                  src={mentor.img}
+                  alt={mentor.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
                   onError={(e) => {
-                    // Fallback to placeholder if mentor image path differs
                     (e.target as HTMLImageElement).src = '/assets/perfis/gui.jpg';
                   }}
                 />
                 <figcaption>
-                  <h3 style={{ fontSize: '1.1rem', margin: '0 0 4px' }}>{m.name}</h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--muted)', margin: 0 }}>{m.role}</p>
+                  <h3 className="decola-mentor-card__name">{mentor.name}</h3>
+                  <p className="decola-mentor-card__role">{mentor.role}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA PRÓXIMA TURMA */}
+      <section className="partners-cta-band" aria-labelledby="decola-cta-title">
+        <div className="container partners-cta-band__inner">
+          <h2 id="decola-cta-title" className="section__title section__title--light">
+            Quer participar da próxima edição?
+          </h2>
+          <p className="partners-cta-band__lead">
+            As inscrições gratuitas do Decola UX Brasília são divulgadas em primeira mão no grupo oficial da comunidade no WhatsApp.
+          </p>
+          <a
+            href={COMMUNITY_LINKS.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--hero-primary"
+          >
+            Entrar no grupo do WhatsApp
+          </a>
         </div>
       </section>
     </main>

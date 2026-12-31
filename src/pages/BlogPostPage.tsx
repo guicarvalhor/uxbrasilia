@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { COMMUNITY_LINKS } from '../data/community';
 import {
   blogPostsData,
   extractPostHeadings,
@@ -473,6 +474,28 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ postId, onNavigate }
               </aside>
             )}
           </div>
+
+          {!post.contentBody?.includes('chat.whatsapp.com') && (
+            <aside className="post-community-cta" aria-labelledby="post-community-cta-title">
+              <div className="post-community-cta__body">
+                <span className="post-community-cta__kicker">Comunidade UX Brasília · WhatsApp</span>
+                <h2 id="post-community-cta-title" className="post-community-cta__title">
+                  Curtiu a leitura? Continue a conversa com a gente
+                </h2>
+                <p className="post-community-cta__desc">
+                  Entre no grupo oficial no WhatsApp para trocar referências, tirar dúvidas do dia a dia e ficar por dentro dos próximos encontros presenciais em Brasília.
+                </p>
+              </div>
+              <a
+                href={COMMUNITY_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--hero-primary"
+              >
+                Entrar no WhatsApp
+              </a>
+            </aside>
+          )}
 
           <nav className="post-nav-grid" aria-label="Navegação entre artigos">
             {prevPost ? (

@@ -16,7 +16,7 @@ Boas saídas que funcionam muito bem:
 
 - Pessoas da própria empresa que não participam do projeto (atendimento, financeiro, comercial).
 - Conhecidos com perfil próximo de quem usaria o serviço no dia a dia.
-- Voluntários da própria comunidade — puxar um chamado rápido no grupo do WhatsApp ou Discord da UX Brasília costuma render ótimas trocas de 15 minutos.
+- Voluntários da própria comunidade — puxar um chamado rápido no grupo do WhatsApp da UX Brasília costuma render ótimas trocas de 15 minutos.
 
 Só garanta que a pessoa não tenha visto você construir aquela tela antes, para o olhar vir realmente limpo.
 

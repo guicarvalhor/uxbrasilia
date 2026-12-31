@@ -46,7 +46,7 @@ Você não precisa gastar uma fortuna logo na largada. Dá pra construir uma bas
 
 ## Como se comunicar na comunidade (e perder a trava no grupo)
 
-Muita gente entra no grupo da UX Brasília no WhatsApp ou no [Discord](https://discord.gg/PQqQsty3V), lê tudo quietinha por meses e nunca manda uma linha com medo de "parecer iniciante demais" ou "atrapalhar". Mas comunidade só faz sentido quando tem troca — e todo mundo ali já travou num Auto Layout ou numa entrevista de usuário pela primeira vez.
+Muita gente entra no grupo da UX Brasília no WhatsApp, lê tudo quietinha por meses e nunca manda uma linha com medo de "parecer iniciante demais" ou "atrapalhar". Mas comunidade só faz sentido quando tem troca — e todo mundo ali já travou num Auto Layout ou numa entrevista de usuário pela primeira vez.
 
 Algumas dicas práticas pra chegar chegando e criar conexões reais por lá:
 

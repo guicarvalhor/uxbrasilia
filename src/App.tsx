@@ -14,12 +14,12 @@ import { blogPostsData } from './data/posts';
 
 export function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname + window.location.search;
+    return window.location.pathname + window.location.search + window.location.hash;
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname + window.location.search);
+      setCurrentPath(window.location.pathname + window.location.search + window.location.hash);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -27,15 +27,31 @@ export function App() {
   }, []);
 
   const handleNavigate = (path: string) => {
-    window.history.pushState({}, '', path);
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const [pathWithoutHash, hash] = path.split('#');
+    const targetUrl = pathWithoutHash || '/';
+    const fullUrl = hash ? `${targetUrl}#${hash}` : targetUrl;
+
+    window.history.pushState({}, '', fullUrl);
+    setCurrentPath(fullUrl);
+
+    if (hash) {
+      window.setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  // Parse path and search params
-  const [pathname, search] = currentPath.split('?');
+  // Parse path, search params and hash
+  const [pathAndSearch] = currentPath.split('#');
+  const [pathname, search] = pathAndSearch.split('?');
   const searchParams = new URLSearchParams(search || '');
   const idParam = searchParams.get('id');
+  const assuntoParam = searchParams.get('assunto');
 
   const renderCurrentPage = () => {
     // Normalization
@@ -78,7 +94,7 @@ export function App() {
     }
 
     if (cleanPath === '/contato' || cleanPath === '/contato.html') {
-      return <ContatoPage onNavigate={handleNavigate} />;
+      return <ContatoPage onNavigate={handleNavigate} initialSubject={assuntoParam} />;
     }
 
     if (cleanPath === '/decola' || cleanPath === '/decola.html') {

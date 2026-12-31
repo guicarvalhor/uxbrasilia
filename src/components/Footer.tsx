@@ -1,4 +1,5 @@
 import React from 'react';
+import { COMMUNITY_LINKS } from '../data/community';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -8,7 +9,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const handleNav = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     onNavigate(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -16,16 +16,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="container footer__inner">
         <a
           className="brand brand--footer"
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          aria-label="Voltar ao topo"
+          href="/"
+          onClick={(e) => handleNav(e, '/')}
+          aria-label="UXBrasília — Voltar à página inicial"
         >
           <img src="/assets/logo-ux.svg" alt="UXBrasília" />
           <p id="footer-text">
-            A comunidade onde o design é coletivo <br /> e a experiência é compartilhada!
+            A comunidade onde o design é coletivo <br /> e a experiência é compartilhada.
           </p>
         </a>
 
@@ -39,18 +36,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
+                <a href="/#eventos" onClick={(e) => handleNav(e, '/#eventos')}>
+                  Eventos
+                </a>
+              </li>
+              <li>
                 <a href="/blog" onClick={(e) => handleNav(e, '/blog')}>
                   Blog
                 </a>
               </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h4>Participe</h4>
+            <ul>
               <li>
-                <a href="/parceiros" onClick={(e) => handleNav(e, '/parceiros')}>
-                  Parceiros
+                <a href={COMMUNITY_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+                  Entrar no WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href="/contato?assunto=palestra" onClick={(e) => handleNav(e, '/contato?assunto=palestra')}>
+                  Quero palestrar
+                </a>
+              </li>
+              <li>
+                <a href="/contato?assunto=parceria" onClick={(e) => handleNav(e, '/contato?assunto=parceria')}>
+                  Seja parceiro
                 </a>
               </li>
               <li>
                 <a href="/contato" onClick={(e) => handleNav(e, '/contato')}>
-                  Contatos
+                  Contato
                 </a>
               </li>
             </ul>
@@ -60,28 +78,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4>Nossas redes</h4>
             <ul>
               <li>
-                <a href="https://www.instagram.com/uxbrasilia" target="_blank" rel="noopener noreferrer">
+                <a href={COMMUNITY_LINKS.instagram} target="_blank" rel="noopener noreferrer">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/company/uxbrasilia" target="_blank" rel="noopener noreferrer">
-                  Linkedin
+                <a href={COMMUNITY_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
                 </a>
               </li>
               <li>
-                <a href="https://www.youtube.com/@UXBrasilia" target="_blank" rel="noopener noreferrer">
-                  Youtube
-                </a>
-              </li>
-              <li>
-                <a href="https://discord.gg/PQqQsty3V" target="_blank" rel="noopener noreferrer">
-                  Discord
-                </a>
-              </li>
-              <li>
-                <a href="https://chat.whatsapp.com/D6ycyYpQCWFDedC5rY6IYt" target="_blank" rel="noopener noreferrer">
-                  WhatsApp
+                <a href={COMMUNITY_LINKS.youtube} target="_blank" rel="noopener noreferrer">
+                  YouTube
                 </a>
               </li>
             </ul>
@@ -91,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
       <div className="footer__copy">
         <div className="container">
-          © 2026 UXBrasília. Todos os direitos reservados.
+          © 2027 UXBrasília. Todos os direitos reservados.
         </div>
       </div>
     </footer>

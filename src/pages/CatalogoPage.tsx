@@ -34,8 +34,8 @@ export const CatalogoPage: React.FC<CatalogoPageProps> = ({ onNavigate }) => {
 
   return (
     <main>
-      <section className="hero blue" id="hero-voluntariado">
-        <div className="hero__bg">
+      <section className="hero hero--subpage blue" id="hero-catalogo">
+        <div className="hero__bg" aria-hidden="true">
           <div className="rings rings--1"></div>
           <div className="rings rings--2"></div>
           <div className="rings rings--3"></div>
@@ -44,7 +44,7 @@ export const CatalogoPage: React.FC<CatalogoPageProps> = ({ onNavigate }) => {
         </div>
         <div className="container hero__content">
           <h1 className="hero__title">Leve pra casa um pedaço da comunidade</h1>
-          <p className="hero__desc">Produtos feitos com carinho para quem faz parte da UXBrasília.</p>
+          <p className="hero__desc">Produtos feitos com carinho para quem faz parte da UX Brasília.</p>
         </div>
       </section>
 
@@ -95,30 +95,29 @@ export const CatalogoPage: React.FC<CatalogoPageProps> = ({ onNavigate }) => {
             <div className="catalog-main">
               <div className="team__grid" id="catalog-grid">
                 {filteredProducts.map((prod) => (
-                  <figure key={prod.id} className="team-card" style={{ cursor: 'pointer' }}>
-                    <div
-                      onClick={() => onNavigate(`/loja/produto?id=${prod.id}`)}
-                      style={{ overflow: 'hidden', height: '240px' }}
-                    >
+                  <figure key={prod.id} className="team-card">
+                    <div style={{ overflow: 'hidden', height: '240px' }}>
                       <img
                         src={prod.defaultImage}
                         alt={prod.name}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     </div>
                     <figcaption>
                       <h3>{prod.name}</h3>
                       <p style={{ minHeight: '48px' }}>{prod.description.slice(0, 100)}...</p>
-                      <p style={{ fontSize: '24px', padding: '16px 0px', fontWeight: 700 }}>
+                      <p style={{ fontSize: '24px', padding: '16px 0px', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                         {getPriceLabel(prod)}
                       </p>
                       <button
                         type="button"
-                        className="btn btn--ghost full"
+                        className="btn btn--brand"
                         onClick={() => onNavigate(`/loja/produto?id=${prod.id}`)}
                         style={{ width: '100%' }}
                       >
-                        Ver produto &gt;
+                        Ver produto →
                       </button>
                     </figcaption>
                   </figure>

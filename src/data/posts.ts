@@ -1,3 +1,14 @@
+import rafikiCarreiraImg from '../assets/images/rafiki_blog_carreira_1798728358772.jpg';
+import rafikiAutoLayoutImg from '../assets/images/rafiki_blog_autolayout_1798728358398.jpg';
+import rafikiUiHierarquiaImg from '../assets/images/rafiki_blog_ui_hierarquia_1798728361054.jpg';
+import rafikiUsabilidadeImg from '../assets/images/rafiki_blog_usabilidade_1798728361734.jpg';
+import rafikiEntrevistaImg from '../assets/images/rafiki_blog_entrevista_1798728362308.jpg';
+import rafikiDesignSystemImg from '../assets/images/rafiki_blog_design_system_1798728363650.jpg';
+import rafikiAcessibilidadeImg from '../assets/images/rafiki_blog_acessibilidade_clean_1798728861426.jpg';
+import rafikiUxWritingImg from '../assets/images/rafiki_blog_ux_writing_1798728832687.jpg';
+import rafikiHandoffImg from '../assets/images/rafiki_blog_handoff_1798728834037.jpg';
+import rafikiSinteseImg from '../assets/images/rafiki_blog_sintese_1798728834828.jpg';
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -21,8 +32,8 @@ export const blogPostsData: BlogPost[] = [
     subtitle: "Um guia pé no chão com o que realmente ajuda no começo da jornada — dos primeiros rabiscos no papel até como perder a vergonha de mandar mensagem no grupo.",
     category: "Carreira",
     date: "12 de Novembro, 2026",
-    image: "/blog/imagens/carreira-ux-ui.jpg",
-    imageAlt: "Caderno com rascunhos de telas mobile feitas à mão, post-its, notebook com interface e café em mesa de madeira em Brasília",
+    image: rafikiCarreiraImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de designer iniciando em UX e UI com caderno de wireframes, notebook e cartões de fluxo em verde da UX Brasília",
     excerpt: "Começando agora em UX e UI e sem saber qual passo dar primeiro? Reunimos dicas práticas do que fazer, onde estudar de graça e como se comunicar no grupo da comunidade sem trava.",
     content: "blog/paginas/post-4.md",
     format: "md",
@@ -74,7 +85,7 @@ Você não precisa gastar uma fortuna logo na largada. Dá pra construir uma bas
 
 ## Como se comunicar na comunidade (e perder a trava no grupo)
 
-Muita gente entra no grupo da UX Brasília no WhatsApp ou no [Discord](https://discord.gg/PQqQsty3V), lê tudo quietinha por meses e nunca manda uma linha com medo de "parecer iniciante demais" ou "atrapalhar". Mas comunidade só faz sentido quando tem troca — e todo mundo ali já travou num Auto Layout ou numa entrevista de usuário pela primeira vez.
+Muita gente entra no grupo da UX Brasília no WhatsApp, lê tudo quietinha por meses e nunca manda uma linha com medo de "parecer iniciante demais" ou "atrapalhar". Mas comunidade só faz sentido quando tem troca — e todo mundo ali já travou num Auto Layout ou numa entrevista de usuário pela primeira vez.
 
 Algumas dicas práticas pra chegar chegando e criar conexões reais por lá:
 
@@ -132,8 +143,8 @@ No fim das contas, entrar em UX/UI é um processo de tijolinho por tijolinho. Vo
     subtitle: "Entenda de vez quando usar Fill, Hug ou Fixed e pare de quebrar telas inteiras toda vez que o texto de um card muda de tamanho.",
     category: "Figma",
     date: "22 de Outubro, 2026",
-    image: "/blog/imagens/figma-auto-layout.jpg",
-    imageAlt: "Designer trabalhando no notebook com frames modulares e guias de Auto Layout no Figma em mesa de estúdio",
+    image: rafikiAutoLayoutImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de designer organizando frames, espaçamentos e componentes responsivos com Auto Layout no Figma",
     excerpt: "Noventa por cento da briga com Auto Layout vem de três configurações simples. Veja como estruturar componentes flexíveis de dentro para fora e testar com conteúdo real.",
     content: "blog/paginas/post-5.md",
     format: "md",
@@ -189,8 +200,8 @@ Se o layout sobreviver a esses três testes, ele está pronto para virar compone
     subtitle: "Estética passa confiança na primeira olhada, mas clareza de hierarquia, rótulos visíveis e estados bem resolvidos são o que faz alguém concluir a tarefa.",
     category: "UI Design",
     date: "04 de Outubro, 2026",
-    image: "/blog/imagens/interfaces-hierarquia.jpg",
-    imageAlt: "Wireframes impressos de aplicativo móvel, cartelas de contraste de cor e tipografia sobre mesa clara",
+    image: rafikiUiHierarquiaImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki sobre hierarquia visual e clareza em interfaces digitais com telas mobile e elementos de contraste",
     excerpt: "Quando o minimalismo esconde o que é clicável e o fluxo só considera o caminho feliz, até a tela mais elogiada trava quem tenta usar no celular.",
     content: "blog/paginas/post-6.md",
     format: "md",
@@ -237,64 +248,14 @@ Desenhar esses três estados desde cedo muda completamente a qualidade da experi
 Antes de considerar uma interface pronta, experimente mostrar o protótipo estático por 5 segundos para alguém de fora do projeto e depois perguntar o que aquela tela faz e qual botão a pessoa clicaria primeiro. Se a explicação vier com dúvida, o ajuste quase sempre é de hierarquia, texto ou espaçamento — e resolver isso antes do código custa muito menos tempo para todo o time.`
   },
   {
-    id: "post-3",
-    slug: "abertura-de-vagas-para-leads",
-    title: "Abertura de vagas para leads: venha construir a próxima etapa da UX Brasília",
-    subtitle: "Uma oportunidade para liderar programas, impulsionar iniciativas e fortalecer a comunidade com autonomia e colaboração.",
-    category: "Comunicado",
-    date: "15 de Setembro, 2026",
-    image: "/blog/imagens/leads.jpg",
-    imageAlt: "Pessoa em reunião colaborativa discutindo iniciativas da comunidade UX Brasília",
-    excerpt: "A UX Brasília está abrindo um novo ciclo de vagas para leads de programas e frentes estratégicas. Se você quer contribuir com autonomia e impacto, essa é a sua oportunidade.",
-    content: "blog/paginas/post-3.md",
-    format: "md",
-    contentBody: `A UX Brasília está abrindo um novo ciclo de vagas para leads de programas e frentes estratégicas da comunidade.
-
-## A oportunidade de liderar iniciativas que impactam a comunidade
-
-Estamos buscando pessoas que queiram assumir um papel ativo na construção e no desenvolvimento de programas, eventos, conteúdos, parcerias e experiências que fortalecem a comunidade de UX no Distrito Federal.
-
-Nossa estrutura é horizontal, colaborativa e orientada por propósito. Por isso, as vagas para lead são pensadas para quem quer criar, propor, conectar e entregar impacto com autonomia e responsabilidade.
-
-## O que a atuação como lead envolve
-
-Cada lead recebe a oportunidade de conduzir uma frente ou iniciativa dentro da comunidade, com espaço para:
-
-- definir prioridades e planejamento de ações;
-- mobilizar pessoas e parceiros;
-- criar e executar programas com autonomia;
-- colaborar com a comunidade em um ambiente de aprendizado compartilhado;
-- transformar ideias em experiências concretas para milhares de pessoas.
-
-## O que estamos buscando
-
-Buscamos pessoas com vontade de contribuir, boa comunicação, capacidade de organização e interesse em fazer parte de uma comunidade viva e em constante crescimento.
-
-A ideia não é assumir uma hierarquia rígida, mas sim liderar com clareza, escuta e colaboração. A atuação como lead é uma oportunidade de aprender, conectar e apoiar a comunidade com iniciativa e visão estratégica.
-
-## Como participar
-
-Se você tem interesse em assumir uma frente de atuação, conhecer melhor a dinâmica da comunidade e contribuir com seu tempo e energia, essa é a sua chance.
-
-<div class="post-cta-button">
-    <a href="/contato" class="btn btn--primary">Falar com a coordenação</a>
-</div>
-
-## A comunidade cresce com pessoas que se envolvem
-
-A UX Brasília é feita por pessoas que acreditam no poder da troca, da colaboração e do aprendizado coletivo. Quando você participa como lead, você não apenas ajuda a sustentar a comunidade — você também cresce junto com ela.
-
-Se você quer contribuir com um programa, fortalecer uma área e transformar ideias em ação, venha fazer parte desse movimento.`
-  },
-  {
     id: "post-7",
     slug: "teste-de-usabilidade-orcamento-zero",
     title: "Teste de usabilidade com orçamento zero: como rodar com 5 pessoas ainda essa semana",
     subtitle: "Você não precisa de laboratório caro para descobrir onde o usuário trava — basta um protótipo simples, tarefas bem escritas e disposição para ouvir em silêncio.",
     category: "Usabilidade",
     date: "19 de Agosto, 2026",
-    image: "/blog/imagens/teste-usabilidade.jpg",
-    imageAlt: "Duas pessoas em mesa de cafeteria realizando teste de usabilidade em smartphone com caderno de anotações",
+    image: rafikiUsabilidadeImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de duas pessoas conduzindo um teste de usabilidade com protótipo no celular e prancheta de anotações",
     excerpt: "Esperar o cenário perfeito costuma significar nunca testar. Veja como convidar cinco pessoas, formular tarefas sem entregar a resposta e transformar achados em correções rápidas.",
     content: "blog/paginas/post-7.md",
     format: "md",
@@ -316,7 +277,7 @@ Boas saídas que funcionam muito bem:
 
 - Pessoas da própria empresa que não participam do projeto (atendimento, financeiro, comercial).
 - Conhecidos com perfil próximo de quem usaria o serviço no dia a dia.
-- Voluntários da própria comunidade — puxar um chamado rápido no grupo do WhatsApp ou Discord da UX Brasília costuma render ótimas trocas de 15 minutos.
+- Voluntários da própria comunidade — puxar um chamado rápido no grupo do WhatsApp da UX Brasília costuma render ótimas trocas de 15 minutos.
 
 Só garanta que a pessoa não tenha visto você construir aquela tela antes, para o olhar vir realmente limpo.
 
@@ -356,8 +317,8 @@ Corrija primeiro o que impediu as pessoas de terminar a tarefa, rode mais duas o
     subtitle: "Por que perguntar 'você usaria isso?' quase sempre engana o time — e como puxar histórias reais sobre o comportamento de quem usa.",
     category: "Pesquisa",
     date: "28 de Julho, 2026",
-    image: "/blog/imagens/entrevista-pesquisa.jpg",
-    imageAlt: "Duas pesquisadoras conversando de forma descontraída em mesa com post-its, gravador e roteiro impresso",
+    image: rafikiEntrevistaImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de entrevista com usuário em conversa descontraída com anotações e balões de diálogo",
     excerpt: "Quando a pergunta pede opinião sobre o futuro, as pessoas respondem por educação. Aprenda a explorar fatos passados e usar o silêncio a favor da descoberta.",
     content: "blog/paginas/post-8.md",
     format: "md",
@@ -407,8 +368,8 @@ Antes de começar, reforce em trinta segundos que não há resposta certa nem er
     subtitle: "Como ganhar velocidade e consistência com um núcleo enxuto de tokens e componentes sem transformar o arquivo em uma obra interminável.",
     category: "Design System",
     date: "16 de Junho, 2026",
-    image: "/blog/imagens/design-system-enxuto.jpg",
-    imageAlt: "Cartões geométricos em papel verde e amarelo, réguas e esboços de grade modular organizados em mesa clara",
+    image: rafikiDesignSystemImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de equipe estruturando um Design System enxuto com tokens de cor, tipografia e componentes reutilizáveis",
     excerpt: "Antes de desenhar dezenas de tabelas e gráficos raros, alinhe fundamentos básicos e componentes de formulário diretamente com o time de front-end.",
     content: "blog/paginas/post-9.md",
     format: "md",
@@ -457,8 +418,8 @@ Começar enxuto dá fôlego para evoluir o sistema junto com o produto real — 
     subtitle: "Contraste legível sob o sol, área de toque confortável no celular e rótulos claros em formulários tornam o produto melhor para todo mundo.",
     category: "Acessibilidade",
     date: "11 de Maio, 2026",
-    image: "/blog/imagens/acessibilidade-pratica.jpg",
-    imageAlt: "Pessoa segurando smartphone ao ar livre com interface de alto contraste e texto legível sob luz natural",
+    image: rafikiAcessibilidadeImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de designers avaliando acessibilidade digital com alto contraste, navegação por teclado e ícone de inclusão",
     excerpt: "Boa parte das barreiras de acessibilidade pode ser evitada ainda no desenho das telas com seis verificações diretas que não atrasam nenhuma entrega.",
     content: "blog/paginas/post-10.md",
     format: "md",
@@ -513,8 +474,8 @@ Pequenos cuidados como esses não atrasam entrega nenhuma — só tornam o produ
     subtitle: "Botões claros que antecipam a ação, mensagens de erro sem culpa e um teste rápido em voz alta para eliminar textos robóticos.",
     category: "UX Writing",
     date: "20 de Abril, 2026",
-    image: "/blog/imagens/ux-writing-microcopy.jpg",
-    imageAlt: "Caderno aberto com rascunhos de microcopy para botões de interface, caneta e teclado sobre mesa iluminada",
+    image: rafikiUxWritingImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de profissional de UX Writing refinando microcopy, balões de diálogo e botões claros em interface digital",
     excerpt: "Quem usa o produto não separa layout de texto. Descubra como pequenos ajustes em botões, rótulos e mensagens de erro reduzem dúvidas e cliques errados.",
     content: "blog/paginas/post-11.md",
     format: "md",
@@ -565,8 +526,8 @@ Antes de fechar um fluxo, leia em voz alta cada título, descrição, rótulo de
     subtitle: "Separe rascunhos da área de entrega, documente estados vazios e de erro no canvas e substitua textões por 15 minutos de conversa antes da sprint.",
     category: "Figma",
     date: "09 de Março, 2026",
-    image: "/blog/imagens/handoff-figma-dev.jpg",
-    imageAlt: "Designer e desenvolvedor analisando especificações de interface e código lado a lado em um notebook",
+    image: rafikiHandoffImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de designer e desenvolvedor alinhando handoff entre wireframes no Figma e componentes em código",
     excerpt: "Quando o arquivo do Figma mistura versões antigas com telas oficiais, sobram dúvidas no código. Veja uma estrutura simples para entregar fluxos sem ruído.",
     content: "blog/paginas/post-12.md",
     format: "md",
@@ -611,8 +572,8 @@ Muitas vezes, nessa conversa curta, o time descobre que uma animação ou filtro
     subtitle: "Como sintetizar entrevistas por padrão de comportamento, priorizar bloqueadores críticos e fechar a reunião com próximos passos claros.",
     category: "Pesquisa",
     date: "14 de Fevereiro, 2026",
-    image: "/blog/imagens/sintese-pesquisa.jpg",
-    imageAlt: "Equipe de produto organizando post-its por afinidade e cartões de insight em painel de vidro",
+    image: rafikiSinteseImg,
+    imageAlt: "Ilustração editorial em estilo Rafiki de pesquisadores organizando post-its de afinidade e insights em quadro para orientar decisões de produto",
     excerpt: "Pesquisa só gera impacto quando orienta a próxima decisão do time. Aprenda a estruturar achados curtos, com evidências reais e foco no que muda agora.",
     content: "blog/paginas/post-13.md",
     format: "md",

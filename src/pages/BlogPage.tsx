@@ -5,36 +5,61 @@ interface BlogPageProps {
   onNavigate: (path: string) => void;
 }
 
+interface TopicFilter {
+  id: string;
+  label: string;
+  categories?: string[];
+}
+
+const BLOG_TOPICS: TopicFilter[] = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'ui-figma', label: 'UI & Figma', categories: ['Figma', 'UI Design', 'Design System'] },
+  { id: 'pesquisa-ux', label: 'Pesquisa & UX', categories: ['Pesquisa', 'Usabilidade'] },
+  { id: 'acessibilidade-texto', label: 'Acessibilidade & Texto', categories: ['Acessibilidade', 'UX Writing'] },
+  { id: 'carreira', label: 'Carreira', categories: ['Carreira'] },
+  { id: 'comunidade', label: 'Comunidade', categories: ['Dicas Locais', 'Eventos da Comunidade'] },
+];
+
+function matchesTopic(post: BlogPost, topic: TopicFilter): boolean {
+  if (!topic.categories || topic.categories.length === 0) return true;
+  return topic.categories.includes(post.category);
+}
+
 export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
+  const [selectedTopicId, setSelectedTopicId] = useState<string>('todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const categories = useMemo(
-    () => ['Todos', ...Array.from(new Set(blogPostsData.map((p) => p.category)))],
-    []
+  const selectedTopic = useMemo(
+    () => BLOG_TOPICS.find((t) => t.id === selectedTopicId) ?? BLOG_TOPICS[0],
+    [selectedTopicId]
   );
+
+  const topicCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const topic of BLOG_TOPICS) {
+      counts[topic.id] = blogPostsData.filter((post) => matchesTopic(post, topic)).length;
+    }
+    return counts;
+  }, []);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredPosts = useMemo(() => {
     return blogPostsData.filter((post) => {
-      const matchesCategory =
-        selectedCategory === 'Todos' || post.category === selectedCategory;
-
-      if (!matchesCategory) return false;
+      if (!matchesTopic(post, selectedTopic)) return false;
       if (!normalizedQuery) return true;
 
       const haystack = `${post.title} ${post.subtitle} ${post.excerpt} ${post.category}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [selectedCategory, normalizedQuery]);
+  }, [selectedTopic, normalizedQuery]);
 
   const showLeadStory =
-    selectedCategory === 'Todos' && !normalizedQuery && filteredPosts.length > 1;
+    selectedTopicId === 'todos' && !normalizedQuery && filteredPosts.length > 1;
   const featuredPost = showLeadStory ? filteredPosts[0] : null;
   const gridPosts = showLeadStory ? filteredPosts.slice(1) : filteredPosts;
 
-  const hasActiveFilters = selectedCategory !== 'Todos' || normalizedQuery.length > 0;
+  const hasActiveFilters = selectedTopicId !== 'todos' || normalizedQuery.length > 0;
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -45,7 +70,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
   };
 
   const resetFilters = () => {
-    setSelectedCategory('Todos');
+    setSelectedTopicId('todos');
     setSearchQuery('');
   };
 
@@ -63,7 +88,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <main>
+    <main className="blog-page">
       <section id="hero-blog" className="hero blog-hero">
         <div className="hero__bg" aria-hidden="true">
           <div className="rings rings--1"></div>
@@ -88,20 +113,21 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               id="blog-filters"
               className="blog-filters"
               role="tablist"
-              aria-label="Filtrar artigos por categoria"
+              aria-label="Filtrar artigos por tema"
             >
-              {categories.map((cat) => {
-                const isActive = selectedCategory === cat;
+              {BLOG_TOPICS.map((topic) => {
+                const isActive = selectedTopicId === topic.id;
                 return (
                   <button
-                    key={cat}
+                    key={topic.id}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`filter-button ${isActive ? 'filter-button--active' : ''}`}
-                    onClick={() => setSelectedCategory(cat)}
+                    className={`blog-tab ${isActive ? 'blog-tab--active' : ''}`}
+                    onClick={() => setSelectedTopicId(topic.id)}
                   >
-                    {cat}
+                    <span>{topic.label}</span>
+                    <span className="blog-tab__count">{topicCounts[topic.id]}</span>
                   </button>
                 );
               })}
@@ -110,8 +136,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             <div className="blog-search">
               <span className="blog-search__icon" aria-hidden="true">
                 <svg
-                  width="18"
-                  height="18"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -126,7 +152,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               <input
                 type="search"
                 className="blog-search__input"
-                placeholder="Buscar por tema ou título..."
+                placeholder="Buscar artigo ou tema..."
                 aria-label="Buscar artigos no blog"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -139,8 +165,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                   onClick={() => setSearchQuery('')}
                 >
                   <svg
-                    width="16"
-                    height="16"
+                    width="15"
+                    height="15"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -157,15 +183,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="blog-results-bar" aria-live="polite">
-            <span>
-              {filteredPosts.length === 1
-                ? '1 artigo encontrado'
-                : `${filteredPosts.length} artigos encontrados`}
-              {selectedCategory !== 'Todos' ? ` em ${selectedCategory}` : ''}
-              {normalizedQuery ? ` para "${searchQuery.trim()}"` : ''}
-            </span>
-            {hasActiveFilters && (
+          {hasActiveFilters && (
+            <div className="blog-results-bar" aria-live="polite">
+              <span>
+                {filteredPosts.length === 1
+                  ? '1 artigo encontrado'
+                  : `${filteredPosts.length} artigos encontrados`}
+                {selectedTopicId !== 'todos' ? ` em ${selectedTopic.label}` : ''}
+                {normalizedQuery ? ` para "${searchQuery.trim()}"` : ''}
+              </span>
               <button
                 type="button"
                 className="blog-results-reset"
@@ -173,18 +199,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               >
                 Limpar filtros
               </button>
-            )}
-          </div>
+            </div>
+          )}
 
           {filteredPosts.length === 0 ? (
             <div className="blog-empty">
               <h2 className="blog-empty__title">Nenhum artigo encontrado</h2>
               <p className="blog-empty__desc">
-                Tente buscar por outra palavra-chave ou volte para todas as categorias.
+                Tente buscar por outra palavra-chave ou volte para todos os temas.
               </p>
               <button
                 type="button"
-                className="filter-button filter-button--active"
+                className="btn btn--brand"
                 onClick={resetFilters}
               >
                 Ver todos os artigos

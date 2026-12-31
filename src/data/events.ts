@@ -13,7 +13,7 @@ export const eventsData: Record<string, EventItem[]> = {
   "2026": [
     {
       date: "26 — Setembro",
-      status: "em andamento",
+      status: "realizado",
       title: "Design como valor para negócios",
       local: "Presencial | Fóton Informática",
       hora: "14h às 18h",
