@@ -358,7 +358,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="participate__grid">
             {/* Palestrantes */}
             <article className="participate-card participate-card--speaker">
-              <span className="participate-card__kicker">Palestrantes</span>
+              <div className="participate-card__top">
+                <div className="participate-card__icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </div>
+                <span className="participate-card__kicker">Palestrantes</span>
+              </div>
               <h3 className="participate-card__title">Palestre ou dê um workshop</h3>
               <p className="participate-card__desc">
                 Divida um case real ou aprendizado com a comunidade — primeira vez no palco é bem-vinda.
@@ -376,7 +395,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             {/* Parceiros */}
             <article className="participate-card participate-card--partner">
-              <span className="participate-card__kicker">Parceiros</span>
+              <div className="participate-card__top">
+                <div className="participate-card__icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+                    <path d="m18 15-2-2" />
+                    <path d="m15 18-2-2" />
+                  </svg>
+                </div>
+                <span className="participate-card__kicker">Parceiros</span>
+              </div>
               <h3 className="participate-card__title">Apoie a comunidade</h3>
               <p className="participate-card__desc">
                 Ceda espaço para encontros, apoie o coffee break ou ofereça benefícios para os membros.
